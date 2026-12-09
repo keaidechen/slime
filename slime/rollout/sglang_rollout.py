@@ -321,7 +321,6 @@ async def generate_and_rm(
                 "generate_function": sample.generate_function_path or args.custom_generate_function_path,
                 "input_index": sample.index,
                 "input_group_index": sample.group_index,
-                "branch": getattr(sample, "_queue_branch", None),
             }
         ]
 
@@ -553,6 +552,7 @@ async def generate_rollout_async(
                 all_data.append(group)
 
             dynamic_filter_output = call_dynamic_filter(dynamic_filter, args, group)
+            metric_gatherer.on_group_completed(dynamic_filter_output)
             if should_drop_dynamic_filter_output(
                 dynamic_filter_output,
                 remaining_batch_size=state.remaining_batch_size,
